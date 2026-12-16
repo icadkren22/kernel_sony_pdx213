@@ -24,7 +24,7 @@
  +				show_mark_fhandle(m, d_backing_inode(path.dentry));
  +				seq_putc(m, '\n');
  +				path_put(&path);
-@@ -925,9 +925,9 @@
+@@ -1039,9 +1039,9 @@
  +		}
  +orig_flow:
  +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
@@ -34,6 +34,6 @@
 + 		/*
 + 		 * IN_ALL_EVENTS represents all of the mask bits
 + 		 * that we expose to userspace.  There is at
- diff --git a/fs/proc/base.c b/fs/proc/base.c
- index 78692a8..6100839 100644
- --- a/fs/proc/base.c
+ @@ -101,7 +178,11 @@ void inotify_show_fdinfo(struct seq_file *m, struct file *f)
+  
+  #ifdef CONFIG_FANOTIFY
